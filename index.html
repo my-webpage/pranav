@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>प्रणव कुलकर्णी | विवाह पत्रिका</title>
+  <!-- Google Fonts for premium look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fdf8f2 0%, #f7ede0 100%);
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 25px 15px;
+      margin: 0;
+      position: relative;
+    }
+
+    /* decorative background pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 35%),
+                        radial-gradient(circle at 80% 70%, rgba(139, 69, 19, 0.06) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .main-card {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      width: 100%;
+      background: rgba(255, 251, 245, 0.95);
+      backdrop-filter: blur(18px);
+      background: #fffef9;
+      border-radius: 48px;
+      box-shadow: 0 30px 55px rgba(0, 0, 0, 0.12), 0 15px 25px rgba(139, 69, 19, 0.15), inset 0 1px 0 #ffffffcc;
+      padding: 30px 28px 35px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    /* Gold ornate border effect */
+    .ornate-border {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      right: 15px;
+      bottom: 15px;
+      border: 2px dashed #d4af37;
+      border-radius: 38px;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .content {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Header with name */
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .sanskrit-shloka {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #b38b4a;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .name-marathi {
+      font-family: 'Noto Sans Devanagari', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: #4a3724;
+      line-height: 1.3;
+      text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.2);
+      letter-spacing: 1px;
+    }
+
+    .name-english {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #8b6b4b;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .subhead {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      margin: 14px 0 8px;
+      color: #b49450;
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+
+    .subhead i {
+      font-size: 0.8rem;
+      color: #d4af37;
+    }
+
+    /* Photo grid - 5 images */
+    .photo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin: 18px 0 22px;
+    }
+
+    .img-placeholder {
+      width: 130px;
+      height: 160px;
+      background: linear-gradient(135deg, #f3e5d3, #ecdcc2);
+      border-radius: 24px;
+      box-shadow: 0 12px 20px rgba(139, 69, 19, 0.2);
+      border: 2px solid #d4af37;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: transform 0.25s ease, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .img-placeholder:hover {
+      transform: scale(1.04);
+      box-shadow: 0 18px 28px rgba(139, 69, 19, 0.3);
+      border-color: #c9a433;
+    }
+
+    /* Fallback icon if image not loaded */
+    .img-placeholder::before {
+      content: "📷";
+      font-size: 2.5rem;
+      opacity: 0.35;
+      position: absolute;
+      color: #7a5c3a;
+      z-index: 0;
+    }
+
+    /* Actual image backgrounds */
+    .img1 { background-image: url('P1.jpeg'); }
+    .img2 { background-image: url('P2.jpeg'); }
+    .img3 { background-image: url('P3.jpeg'); }
+    .img4 { background-image: url('P4.jpeg'); }
+    .img5 { background-image: url('P5.jpeg'); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px 20px;
+      margin: 25px 0 18px;
+      background: rgba(250, 244, 235, 0.7);
+      backdrop-filter: blur(8px);
+      padding: 20px 18px;
+      border-radius: 36px;
+      border: 1px solid #e7cfaa;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 1rem;
+      color: #3e2e1f;
+      border-bottom: 1px dashed #dbbc7c;
+      padding-bottom: 6px;
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: #8b6914;
+      min-width: 100px;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+    }
+
+    .info-value {
+      font-weight: 500;
+      color: #2d2416;
+      flex: 1;
+    }
+
+    .highlight-box {
+      background: #fbf5e8;
+      border-radius: 30px;
+      padding: 18px 20px;
+      margin: 20px 0 18px;
+      border-left: 6px solid #d4af37;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.04);
+    }
+
+    .expectation {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-weight: 500;
+      color: #4b3a22;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .parent-detail {
+      background: #fff7ed;
+      padding: 14px 20px;
+      border-radius: 28px;
+      margin: 12px 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #e7caa2;
+      gap: 12px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .phone-btn {
+      background: #d4af37;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      color: #1e1a12;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 18px rgba(212, 175, 55, 0.4);
+      transition: all 0.25s;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #e6c468, #c9a633);
+      border: 1px solid #b68b2c;
+    }
+
+    .phone-btn:hover {
+      background: #c9a433;
+      box-shadow: 0 15px 22px rgba(180, 130, 20, 0.5);
+      transform: scale(1.02);
+    }
+
+    .whatsapp-btn-style {
+      background: #f5f0e6;
+      padding: 14px 24px;
+      border-radius: 50px;
+      color: #3b2e1c;
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #d4af37;
+      transition: 0.2s;
+    }
+
+    .whatsapp-btn-style:hover {
+      background: #e8ddcc;
+    }
+
+    /* Floating WhatsApp button */
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #25D366;
+      color: white;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 12px 24px rgba(37, 211, 102, 0.5);
+      z-index: 99;
+      transition: 0.3s;
+      text-decoration: none;
+      border: 2px solid white;
+    }
+
+    .floating-whatsapp:hover {
+      transform: scale(1.08);
+      box-shadow: 0 18px 28px rgba(37, 211, 102, 0.7);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #aa8c66;
+      font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+      .name-marathi {
+        font-size: 2.4rem;
+      }
+      .img-placeholder {
+        width: 90px;
+        height: 125px;
+      }
+      .photo-grid {
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating WhatsApp button linked to given mobile number -->
+  <a href="https://wa.me/918390475538?text=नमस्कार%2C%20प्रणव%20यांच्या%20पत्रिकेबद्दल%20संपर्क%20करत%20आहे." class="floating-whatsapp" target="_blank" title="WhatsApp वर संपर्क">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <div class="main-card">
+    <div class="ornate-border"></div>
+    <div class="content">
+      
+      <div class="header">
+        <div class="sanskrit-shloka">॥ शुभ विवाह पत्रिका ॥</div>
+        <div class="name-marathi">चि. प्रणव प्रशांत कुलकर्णी</div>
+        <div class="name-english">Pranav Prashant Kulkarni</div>
+        <div class="subhead">
+          <i class="fas fa-gem"></i> देशस्थ ऋग्वेदी ब्राम्हण <i class="fas fa-gem"></i>
+        </div>
+      </div>
+
+      <!-- Photo section: 5 images P1.jpeg to P5.jpeg -->
+      <div class="photo-grid">
+        <div class="img-placeholder img1" title="प्रणव - फोटो 1"></div>
+        <div class="img-placeholder img2" title="प्रणव - फोटो 2"></div>
+        <div class="img-placeholder img3" title="प्रणव - फोटो 3"></div>
+        <div class="img-placeholder img4" title="प्रणव - फोटो 4"></div>
+        <div class="img-placeholder img5" title="प्रणव - फोटो 5"></div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item"><span class="info-label"><i class="fas fa-calendar-alt"></i> जन्मतारीख</span> <span class="info-value">९ डिसेंबर १९९८</span></div>
+        <div class="info-item"><span class="info-label"><i class="far fa-clock"></i> जन्मवेळ</span> <span class="info-value">सकाळी ८:१०</span></div>
+        <div class="info-item"><span class="info-label"><i class="fas fa-map-marker-alt"></i> जन्मस्थान</span> <span class="info-value">निगडी, प्राधिकरण</span></div>
+        <div class="info-item"><span class="info-label"><i class="fas fa-star"></i> रास</span> <span class="info-value">सिंह</span></div>
+        <div class="info-item"><span class="info-label"><i class="fas fa-moon"></i> नक्षत्र</span> <span class="info-value">मघा</span></div>
+        <div class="info-item"><span class="info-label"><i class="fas fa-water"></i> नाडी</span> <span class="info-value">अंत्य</span></div>
+        <div class="info-item"><span class="info-label"><i class="fas fa-palette"></i> रंग</span> <span class="info-value">गहू</span></div>
+        <div class="info-item"><span class="info-label"><i class="fas fa-ruler-vertical"></i> उंची</span> <span class="info-value">६.१ फूट</span></div>
+        <div class="info-item"><span class="info-label"><i class="fas fa-weight-scale"></i> वजन</span> <span class="info-value">९५ किलो</span></div>
+        <div class="info-item"><span class="info-label"><i class="fas fa-graduation-cap"></i> शिक्षण</span> <span class="info-value">M.Com., MBA Finance</span></div>
+        <div class="info-item"><span class="info-label"><i class="fas fa-briefcase"></i> व्यवसाय</span> <span class="info-value">Barclay, खराडी</span></div>
+        <div class="info-item"><span class="info-label"><i class="fas fa-rupee-sign"></i> उत्पन्न</span> <span class="info-value">८ लाख वार्षिक</span></div>
+        <div class="info-item"><span class="info-label"><i class="fas fa-seedling"></i> आहार</span> <span class="info-value">शाकाहारी (Vegetarian)</span></div>
+        <div class="info-item"><span class="info-label"><i class="fas fa-wine-bottle"></i> सवयी</span> <span class="info-value">Drink/Smoke - Never</span></div>
+        <div class="info-item"><span class="info-label"><i class="fas fa-venus-mars"></i> गोत्र</span> <span class="info-value">जमदग्नी</span></div>
+        <div class="info-item"><span class="info-label"><i class="fas fa-heart"></i> विवाह</span> <span class="info-value">प्रथम विवाह</span></div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="expectation">
+          <i class="fas fa-clipboard-list" style="color: #d4af37; font-size: 1.3rem;"></i> 
+          <span><strong>अपेक्षा :</strong> सुसंस्कृत, शिकलेली, मनमिळाऊ आणि सुंदर मुलगी. (वयातील अंतर २ वर्षांपर्यंत)</span>
+        </div>
+      </div>
+
+      <div class="parent-detail">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <i class="fas fa-user-friends" style="color:#8b6914;"></i>
+          <span style="font-weight: 600; color:#4b3a22;">पालक : </span> 
+          <span>सौ. नूतन आंबेकर (एकल पालक)</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 5px;">
+          <i class="fas fa-home"></i> 
+          <span>निगडी प्राधिकरण, पुणे</span>
+        </div>
+      </div>
+
+      <!-- Call to action buttons -->
+      <div class="contact-info">
+        <a href="tel:8390475538" class="phone-btn">
+          <i class="fas fa-phone-alt"></i> ८३९०४७५५३८
+        </a>
+        <a href="https://wa.me/918390475538?text=प्रणव%20विवाह%20पत्रिकेबद्दल" target="_blank" class="whatsapp-btn-style">
+          <i class="fab fa-whatsapp" style="color:#25D366; font-size: 1.4rem;"></i> WhatsApp
+        </a>
+      </div>
+
+      <div class="footer-note">
+        ✦ शुभेच्छा व अभिमानाने ✦
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Premium interactive subtle effect
+    console.log("प्रणव कुलकर्णी - विवाह पत्रिका | P1.jpeg ते P5.jpeg");
+  </script>
+</body>
+</html>
