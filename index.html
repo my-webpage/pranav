@@ -7,7 +7,7 @@
   <!-- Google Fonts for premium look -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
   <!-- Font Awesome 6 for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
@@ -19,8 +19,9 @@
 
     body {
       background: linear-gradient(145deg, #fdf8f2 0%, #f7ede0 100%);
-      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Marathi', 'Inter', sans-serif;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
@@ -53,9 +54,10 @@
       background: #fffef9;
       border-radius: 48px;
       box-shadow: 0 30px 55px rgba(0, 0, 0, 0.12), 0 15px 25px rgba(139, 69, 19, 0.15), inset 0 1px 0 #ffffffcc;
-      padding: 30px 28px 35px;
+      padding: 30px 28px 25px;
       border: 1px solid rgba(212, 175, 55, 0.35);
       transition: all 0.2s ease;
+      margin-bottom: 20px;
     }
 
     /* Gold ornate border effect */
@@ -94,7 +96,7 @@
     }
 
     .name-marathi {
-      font-family: 'Noto Sans Devanagari', serif;
+      font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Marathi', serif;
       font-size: 3.2rem;
       font-weight: 700;
       color: #4a3724;
@@ -227,7 +229,7 @@
     }
 
     .expectation {
-      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Marathi', sans-serif;
       font-weight: 500;
       color: #4b3a22;
       font-size: 1.1rem;
@@ -336,6 +338,91 @@
       font-style: italic;
     }
 
+    /* ────────── BRANDING SECTION ────────── */
+    .branding-section {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      width: 100%;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      border-radius: 20px;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      margin-top: 5px;
+    }
+
+    .branding-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .branding-icon {
+      background: linear-gradient(135deg, #d4af37, #f0d060);
+      width: 45px;
+      height: 45px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: #1a1a1a;
+      box-shadow: 0 6px 15px rgba(212, 175, 55, 0.4);
+    }
+
+    .branding-label {
+      color: #cccccc;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      line-height: 1.4;
+    }
+
+    .branding-label strong {
+      color: #ffffff;
+      font-size: 1.05rem;
+    }
+
+    .branding-label .highlight {
+      color: #d4af37;
+      font-weight: 600;
+    }
+
+    .branding-whatsapp-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.4px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+      white-space: nowrap;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+    }
+
+    .branding-whatsapp-btn i {
+      font-size: 1.3rem;
+    }
+
+    .branding-whatsapp-btn:hover {
+      background: #20b858;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(37, 211, 102, 0.55);
+    }
+
     @media (max-width: 600px) {
       .name-marathi {
         font-size: 2.4rem;
@@ -347,12 +434,25 @@
       .photo-grid {
         gap: 10px;
       }
+      .branding-section {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+      }
+      .branding-text {
+        justify-content: center;
+        text-align: center;
+      }
+      .branding-whatsapp-btn {
+        width: 100%;
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Floating WhatsApp button linked to given mobile number -->
-  <a href="https://wa.me/918390475538?text=नमस्कार%2C%20प्रणव%20यांच्या%20पत्रिकेबद्दल%20संपर्क%20करत%20आहे." class="floating-whatsapp" target="_blank" title="WhatsApp वर संपर्क">
+  <!-- Floating WhatsApp button linked to PRANAV'S contact number -->
+  <a href="https://wa.me/918390475538?text=नमस्कार%2C%20प्रणव%20यांच्या%20पत्रिकेबद्दल%20संपर्क%20करत%20आहे." class="floating-whatsapp" target="_blank" title="प्रणव साठी WhatsApp वर संपर्क">
     <i class="fab fa-whatsapp"></i>
   </a>
 
@@ -416,7 +516,7 @@
         </div>
       </div>
 
-      <!-- Call to action buttons -->
+      <!-- Call to action buttons for Pranav -->
       <div class="contact-info">
         <a href="tel:8390475538" class="phone-btn">
           <i class="fas fa-phone-alt"></i> ८३९०४७५५३८
@@ -432,9 +532,24 @@
     </div>
   </div>
 
+  <!-- ────────── BRANDING: आशी पत्रिका बनवून हवी असल्यास संपर्क ────────── -->
+  <div class="branding-section">
+    <div class="branding-text">
+      <div class="branding-icon">
+        <i class="fas fa-scroll"></i>
+      </div>
+      <div class="branding-label">
+        <strong>आशी पत्रिका</strong> बनवून हवी असल्यास<br>
+        <span class="highlight">संपर्क साधा</span> | Design & Development
+      </div>
+    </div>
+    <a href="https://wa.me/919284157202?text=नमस्कार%2C%20मला%20अशीच%20पत्रिका%20बनवून%20हवी%20आहे." target="_blank" class="branding-whatsapp-btn">
+      <i class="fab fa-whatsapp"></i> ९२८४१५७२०२
+    </a>
+  </div>
+
   <script>
-    // Premium interactive subtle effect
-    console.log("प्रणव कुलकर्णी - विवाह पत्रिका | P1.jpeg ते P5.jpeg");
+    console.log("प्रणव कुलकर्णी - विवाह पत्रिका | Branded by आशी पत्रिका | 9284157202");
   </script>
 </body>
 </html>
